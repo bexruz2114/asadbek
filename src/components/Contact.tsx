@@ -1,104 +1,113 @@
+import { useState } from 'react';
 import { Phone, Send, User } from 'lucide-react';
 
-const contacts = [
-  {
-    role: 'Asosiy Aloqa',
-    name: '[Asadbek Davronov ]',
-    phone: '[+998 (94) 850 65 66]',
-    telegram: '[@Soro_007]',
-    isPrimary: true
-  },
-  {
-    role: 'Frontend Dasturchi',
-    name: '[Bexruz Xusanbayev]',
-    phone: '[+998 (99) 999 75 54]',
-    telegram: '[@Husanbayev_21]',
-    isPrimary: false
-  },
-  {
-    role: 'Yordamchi Aloqa',
-    name: '[Maxmudjonov Muxammadaziz]',
-    phone: '[+998 (33) 171 17 07',
-    telegram: '[@maxmudov_0909]',
-    isPrimary: false
-  }
-];
+const TELEGRAM_CHAT_ID = "8204267318"; // Sening lichking
+const TELEGRAM_BOT_TOKEN = "8248850104:AAHBBppQCtmTLfRY9zh--efzD7hS1lc5Kpg";
 
-export default function Contact() {
+export default function ContactForm() {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [messageText, setMessageText] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const sendToTelegram = async () => {
+    const message = `
+📩 Yangi xabar
+
+👤 Ismi: ${name}
+📞 Telefon: ${phone}
+
+📝 Xabar: ${messageText}
+    `;
+
+    await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_CHAT_ID,
+        text: message
+      })
+    });
+  };
+
+  const handleSubmit = async () => {
+    if (!name.trim() || !phone.trim() || !messageText.trim()) {
+      alert("Iltimos, barcha maydonlarni to'ldiring!");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await sendToTelegram();
+      setSubmitted(true);
+      setTimeout(() => {
+        setSubmitted(false);
+        setName('');
+        setPhone('');
+        setMessageText('');
+      }, 3000);
+    } catch (error) {
+      console.error("Telegramga yuborishda xatolik:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <section className="py-20 px-4">
-      <div className="max-w-5xl mx-auto">
-        <div className="backdrop-blur-xl bg-white/40 rounded-3xl shadow-2xl p-8 md:p-12 border border-white/50">
-          <div className="flex items-center justify-center mb-8">
-            <Phone className="w-8 h-8 text-blue-600 mr-3" />
-            <h2 className="text-4xl font-bold text-gray-800">Biz Bilan Bog'lanish</h2>
+      <div className="max-w-3xl mx-auto bg-white/40 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-white/50">
+        <div className="flex flex-col items-center mb-6">
+          <User className="w-12 h-12 text-blue-600 mb-3" />
+          <h2 className="text-3xl font-bold text-center">Biz Bilan Bog'lanish</h2>
+        </div>
+
+        <div className="flex flex-col gap-4 mb-4">
+          <div className="flex items-center gap-3">
+            <Phone className="w-5 h-5 text-blue-600" />
+            <input
+              type="text"
+              placeholder="Ismingiz"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="flex-1 px-4 py-3 rounded-xl border focus:ring-2 focus:ring-blue-500"
+            />
           </div>
 
-          <p className="text-center text-gray-600 mb-12 text-lg">
-            Hamkorlik qilishga tayyor? Biz bilan to'g'ridan-to'g'ri bog'lanish
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {contacts.map((contact, index) => (
-              <div
-                key={index}
-                className={`backdrop-blur-lg rounded-2xl p-6 border transition-all duration-300 hover:scale-105 hover:shadow-xl ${
-                  contact.isPrimary
-                    ? 'bg-gradient-to-br from-blue-500/20 to-green-500/20 border-blue-400/50 ring-2 ring-blue-400/50'
-                    : 'bg-white/60 border-white/80'
-                }`}
-              >
-                <div className="flex items-center justify-center mb-4">
-                  <div className={`p-4 rounded-full ${
-                    contact.isPrimary
-                      ? 'bg-gradient-to-br from-blue-500 to-green-500'
-                      : 'bg-gradient-to-br from-gray-400 to-gray-500'
-                  }`}>
-                    <User className="w-8 h-8 text-white" />
-                  </div>
-                </div>
-
-                <div className="text-center space-y-3">
-                  <p className={`text-sm font-semibold uppercase tracking-wide ${
-                    contact.isPrimary ? 'text-blue-700' : 'text-gray-600'
-                  }`}>
-                    {contact.role}
-                  </p>
-
-                  <h3 className="text-xl font-bold text-gray-800">
-                    {contact.name}
-                  </h3>
-
-                  <div className="space-y-2 pt-4">
-                    <a
-                      href={`tel:${contact.phone}`}
-                      className="flex items-center justify-center gap-2 p-3 bg-white/60 hover:bg-white/80 rounded-xl transition-all duration-300 group"
-                    >
-                      <Phone className="w-4 h-4 text-blue-600 group-hover:scale-110 transition-transform" />
-                      <span className="text-gray-700 text-sm">{contact.phone}</span>
-                    </a>
-
-                    <a
-                      href={`https://t.me/${contact.telegram}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 p-3 bg-gradient-to-r from-blue-500 to-green-500 text-white rounded-xl hover:shadow-lg transition-all duration-300 group"
-                    >
-                      <Send className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                      <span className="text-sm font-medium">{contact.telegram}</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            ))}
+          <div className="flex items-center gap-3">
+            <Phone className="w-5 h-5 text-blue-600" />
+            <input
+              type="text"
+              placeholder="Telefon raqamingiz"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="flex-1 px-4 py-3 rounded-xl border focus:ring-2 focus:ring-blue-500"
+            />
           </div>
 
-          <div className="mt-12 p-6 bg-gradient-to-r from-blue-100 to-green-100 rounded-2xl text-center">
-            <p className="text-gray-700 text-lg">
-              Biz odatda <span className="font-bold">24 soat</span> ichida javob beramiz
-            </p>
+          <div className="flex items-start gap-3">
+            <Send className="w-5 h-5 text-green-600 mt-2" />
+            <textarea
+              placeholder="Xabaringiz..."
+              value={messageText}
+              onChange={(e) => setMessageText(e.target.value)}
+              className="flex-1 px-4 py-3 rounded-xl border focus:ring-2 focus:ring-blue-500 resize-none"
+              rows={5}
+            />
           </div>
         </div>
+
+        <button
+          onClick={handleSubmit}
+          disabled={loading || submitted}
+          className={`w-full py-4 px-6 font-bold rounded-2xl ${
+            submitted
+              ? "bg-green-600 text-white"
+              : "bg-gradient-to-r from-blue-600 to-green-600 text-white"
+          }`}
+        >
+          {submitted ? "Yuborildi!" : loading ? "Yuborilmoqda..." : "Yuborish"}
+        </button>
       </div>
     </section>
   );

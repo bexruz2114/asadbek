@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Briefcase, Target, Users, CheckCircle } from 'lucide-react';
 
-const TELEGRAM_CHAT_ID = "7413866154"; // Sening lichking
-const TELEGRAM_BOT_TOKEN = "8226191362:AAEgz_FsTSZltvIPyvEjsxeHxMpyMsvTkvw";
+const TELEGRAM_CHAT_ID = "8204267318"; // Sening lichking
+const TELEGRAM_BOT_TOKEN = "8248850104:AAHBBppQCtmTLfRY9zh--efzD7hS1lc5Kpg";
 
 export default function MemberForm() {
   const [name, setName] = useState('');

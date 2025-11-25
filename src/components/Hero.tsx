@@ -1,26 +1,28 @@
-import { Sparkles } from 'lucide-react';
+import logo from '../assets/image.png';
 
 export default function Hero() {
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-20">
-      <div className="max-w-4xl w-full text-center">
-        <div className="backdrop-blur-xl bg-white/30 rounded-3xl shadow-2xl p-12 border border-white/40">
-          <div className="flex justify-center mb-8">
-            <div className="w-32 h-32 bg-gradient-to-br from-blue-500 to-green-500 rounded-full flex items-center justify-center shadow-xl">
-              <Sparkles className="w-16 h-16 text-white" />
-            </div>
-          </div>
+    <section className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 bg-gray-50">
 
-          <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-600 via-green-600 to-blue-600 bg-clip-text text-transparent mb-4">
-            Asadbek Davronov 
-          </h1>
+      <div className="max-w-4xl w-full text-center flex flex-col items-center">
 
-          <p className="text-2xl md:text-3xl text-gray-700 font-light tracking-wide">
-            Kreator & Asoschi
-          </p>
-
-          <div className="mt-8 h-1 w-24 bg-gradient-to-r from-blue-500 to-green-500 mx-auto rounded-full"></div>
+        {/* Circular Logo above the name */}
+        <div className="w-36 h-36 rounded-full overflow-hidden shadow-2xl mb-6">
+          <img src={logo} alt="Logo" className="w-full h-full object-cover" />
         </div>
+
+        {/* Name with modern, bold, and slightly shadowed style */}
+        <h1 className="text-6xl md:text-8xl font-extrabold text-gray-900 drop-shadow-lg mb-2">
+          Asadbek Davronov
+        </h1>
+
+        {/* Subtitle with subtle gradient and spacing */}
+        <p className="text-xl md:text-2xl text-gray-600 font-medium tracking-wider mb-6">
+          Kreator & Asoschi
+        </p>
+
+        {/* Decorative line */}
+        <div className="h-1 w-28 bg-gradient-to-r from-blue-500 via-green-400 to-blue-500 rounded-full"></div>
       </div>
     </section>
   );
